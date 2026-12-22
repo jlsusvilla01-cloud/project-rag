@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask about Juone's projects</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5d9e0, #394150); --soft: light-dark(#f3f5f8, #1d222b); --accent: light-dark(#1d5fd1, #8ab4ff) }
+  body { font: 16px/1.55 system-ui, sans-serif; max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 3rem }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem }
+  .q { font-weight: 600; margin: 1.75rem 0 .35rem }
+  .a { margin: 0 0 .5rem; overflow-wrap: anywhere }
+  details { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .75rem; font-size: .9rem; overflow-wrap: anywhere }
+  summary { cursor: pointer }
+  form { display: flex; gap: .5rem; margin-top: 1.75rem }
+  input { flex: 1; min-width: 0; font: inherit; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: 8px }
+  button { font: inherit; padding: .65rem 1rem; border: 1px solid var(--accent); border-radius: 8px; background: none; color: var(--accent); cursor: pointer }
+  button:disabled { opacity: .5; cursor: wait }
+  #try { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem }
+  #try button { font-size: .9rem; padding: .4rem .7rem; text-align: left }
+</style>
+<h1>Ask about Juone's projects</h1>
+<p>Answers come only from the project records, and each one shows the passages it used.</p>
+<div id="try">
+  <button>Which projects use Supabase?</button>
+  <button>What happens to unclear payments in the SBH AI Office?</button>
+  <button>How is private data protected in AI Workforce?</button>
+</div>
+<div id="log" aria-live="polite"></div>
+<form><input name="question" aria-label="Your question" maxlength="500" required autocomplete="off" placeholder="Ask a question"><button>Ask</button></form>
+<script>
+  const thread = crypto.randomUUID(), log = document.querySelector('#log'), form = document.querySelector('form')
+  const add = (tag, cls, text) => { const el = document.createElement(tag); el.className = cls; el.textContent = text; log.append(el); return el }
+  async function ask(question) {
+    const buttons = document.querySelectorAll('button')
+    buttons.forEach(b => { b.disabled = true })
+    add('p', 'q', question)
+    const out = add('p', 'a', 'Searching the records…')
+    try {
+      const res = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, thread }) })
+      const data = await res.json()
+      out.textContent = data.answer ?? data.error
+      if (data.steps) {
+        const box = add('details', '', ''), head = document.createElement('summary')
+        head.textContent = data.sources.length ? `Sources (${data.sources.length})` : 'Why there is no answer'
+        box.append(head)
+        for (const s of data.sources) { const p = document.createElement('p'); p.textContent = s.text; box.append(p) }
+        const p = document.createElement('p')
+        p.textContent = `Steps: ${data.steps.join(' → ')}${data.refused ? ` (${data.refused})` : ''}`
+        box.append(p)
+      }
+    } catch { out.textContent = 'Could not reach the server.' }
+    buttons.forEach(b => { b.disabled = false })
+  }
+  form.onsubmit = e => { e.preventDefault(); const q = form.question.value.trim(); if (q) { form.reset(); ask(q) } }
+  document.querySelector('#try').onclick = e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent) }
+</script>
+</html>

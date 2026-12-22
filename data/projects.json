@@ -1,0 +1,896 @@
+{
+  "_how": "Single source for the homepage #projects cards, the /projects/<slug> case-study pages, the JSON-LD project list, the /go/p-<slug> tracked links and the AI resume PDF. Proof items with a 'key' are refreshed by tools/refresh-proof.cjs (nightly). Facts only: every number must come from the project's code, git history, tests or live page. Optional 'linkText' replaces 'Open live app' when the link is not an app. 'types' (agents, automation, business, markets) drives the homepage filter; 'flow' draws the How it works steps (start, step, auto, ai, person, end).",
+  "checked": "2026-12-22",
+  "metrics": {
+    "pos_releases": 120,
+    "pos_days": 46,
+    "pos_commits": 230,
+    "wf_calls": 2850,
+    "wf_tests": 560,
+    "wf_runs": 5901,
+    "iloilo_commits": 105
+  },
+  "projects": [
+    {
+      "slug": "ai-workforce",
+      "name": "AI Workforce",
+      "status": "In daily use",
+      "cls": "use",
+      "desc": "A multi-model AI router I built to run my own work: routine tasks go to free and local models, hard ones stay with Claude. A spend guard refuses every paid AI endpoint, and sensitive data stays on a local model or is masked first.",
+      "proof": [
+        {
+          "key": "wf_calls",
+          "t": "tasks routed to free AI models"
+        },
+        {
+          "key": "wf_tests",
+          "t": "automated tests"
+        },
+        {
+          "key": "wf_runs",
+          "t": "scheduled routine runs"
+        }
+      ],
+      "stack": "Python · SQLite · Ollama (local LLMs) · Groq · OpenRouter · Gemini API · LLM routing and guardrails",
+      "link": null,
+      "features": [
+        "Routes each task to the cheapest capable model: plain Python, a local Ollama model, free cloud models, or Claude for hard problems",
+        "Cost guard: only free endpoints are callable; quota errors cool the worker down instead of switching to a paid route",
+        "Sensitive-data scan keeps contacts, IDs and finance data on the local model, or masks them before cloud use",
+        "Zero-AI web page tester that checks pages at phone and desktop widths",
+        "Scheduled routines, a review step for worker output, and a local dashboard"
+      ],
+      "types": [
+        "agents",
+        "automation"
+      ],
+      "flow": [
+        [
+          "start",
+          "A routine task comes in"
+        ],
+        [
+          "auto",
+          "Private data stays on the local model or is masked"
+        ],
+        [
+          "auto",
+          "The router picks the cheapest capable model"
+        ],
+        [
+          "ai",
+          "A free or local model does the work"
+        ],
+        [
+          "person",
+          "Output is reviewed; hard problems go to Claude"
+        ]
+      ]
+    },
+    {
+      "slug": "sbh-ai-office",
+      "name": "SBH AI Office",
+      "status": "In business use",
+      "cls": "use",
+      "desc": "A team of AI agents and automated jobs that runs the back office of my safety training company: it checks payment receipts, answers trainees, sends emails and prepares certificates. Clean cases finish on their own; unclear ones wait for a person.",
+      "proof": [
+        {
+          "n": "54,000+",
+          "t": "tasks done in 6 weeks (Nov 9 – Dec 22, 2026)"
+        },
+        {
+          "n": "≈300",
+          "t": "staff hours of back-office work, not counting automated emails"
+        },
+        {
+          "n": "66",
+          "t": "AI staff: 13 Claude agents, 53 automated jobs"
+        }
+      ],
+      "stack": "Claude agents · Firebase · Vercel functions · GitHub Actions · Botcake (Messenger) · OCR",
+      "link": "https://j1-digital-marketing.vercel.app/sbh-hub-case-study",
+      "linkText": "See the workflow",
+      "features": [
+        "Payment workflow: reads GCash and bank receipts, catches a receipt used twice, matches it to the trainee and records the clean ones",
+        "Messenger assistant that answers from real prices and dates in English, Filipino or Taglish, and hands refunds and complaints to a person",
+        "Reminders, Zoom links and name-checked certificates sent at the right time",
+        "One desk per agent, with its job, schedule and what it did today, so the owner can see what needs a person",
+        "Hours saved are estimates: each task is counted at the minutes it takes a person to do by hand"
+      ],
+      "types": [
+        "agents",
+        "automation",
+        "business"
+      ],
+      "flow": [
+        [
+          "start",
+          "A trainee sends a payment receipt"
+        ],
+        [
+          "ai",
+          "The receipt is read"
+        ],
+        [
+          "auto",
+          "Checked for a reused receipt and matched to the trainee"
+        ],
+        [
+          "auto",
+          "Clean payments are recorded"
+        ],
+        [
+          "person",
+          "Unclear ones wait for staff"
+        ]
+      ]
+    },
+    {
+      "slug": "msp-automation-guardrails",
+      "name": "AI Automation Guardrails",
+      "status": "Public code",
+      "cls": "demo",
+      "desc": "Reference code for running AI automations safely across many clients: it blocks webhook loops and duplicate orders, sends doubtful data to a review queue, and holds refunds and high-value orders for human approval.",
+      "proof": [
+        {
+          "n": "8",
+          "t": "automated tests, all passing"
+        },
+        {
+          "n": "3",
+          "t": "safety paths checked in MCP Inspector"
+        },
+        {
+          "n": "0",
+          "t": "outside dependencies"
+        }
+      ],
+      "stack": "Node.js · Model Context Protocol (MCP) server · OpenAPI 3.1 · SQL · built in Google Antigravity",
+      "link": "https://github.com/jlsusvilla01-cloud/msp-automation-guardrails",
+      "linkText": "View code on GitHub",
+      "features": [
+        "Webhook loop and duplicate filter that runs before any AI model is called",
+        "Order checks that route each case: push automatically, send to the exception queue, or wait for human approval",
+        "Retries with backoff that respect rate limits, then a dead-letter queue instead of endless loops",
+        "MCP server and OpenAPI contract, so AI agents can call the same rules",
+        "SQL schema that keeps each client's records apart, with sample data and a 4-scenario demo"
+      ],
+      "types": [
+        "agents",
+        "automation"
+      ],
+      "flow": [
+        [
+          "start",
+          "A webhook arrives"
+        ],
+        [
+          "auto",
+          "Loops and duplicates are dropped"
+        ],
+        [
+          "auto",
+          "Order data is checked; doubtful orders go to a review queue"
+        ],
+        [
+          "person",
+          "Refunds and high-value orders wait for approval"
+        ],
+        [
+          "end",
+          "Safe orders are pushed, with limited retries"
+        ]
+      ]
+    },
+    {
+      "slug": "j1-agency-lead-system",
+      "name": "J1 Agency Lead System",
+      "status": "In business use",
+      "cls": "use",
+      "desc": "The lead workflow behind my marketing agency: website forms and Messenger chats become leads in one CRM, tagged with the ad they came from, then move on to proposals, projects and monthly fees.",
+      "proof": [
+        {
+          "n": "75",
+          "t": "automated tests"
+        },
+        {
+          "n": "2",
+          "t": "lead sources, one inbox: website and Messenger"
+        }
+      ],
+      "stack": "React · TypeScript · Firebase · Vercel functions · Botcake · Resend · Claude agents",
+      "link": "https://j1-digital-marketing.vercel.app/",
+      "linkText": "Open live website",
+      "features": [
+        "Messenger and website leads land in the CRM by themselves, one lead per person",
+        "AI outreach drafter that prepares messages for me to read and send; it never sends anything itself",
+        "Follow-up list that shows who needs attention today",
+        "Proposals with a share link, project tracking and monthly fees",
+        "Free website checker for prospects that refuses private and internal addresses"
+      ],
+      "types": [
+        "agents",
+        "automation",
+        "business"
+      ],
+      "flow": [
+        [
+          "start",
+          "Someone writes on the website or Messenger"
+        ],
+        [
+          "auto",
+          "Saved in the CRM as one lead"
+        ],
+        [
+          "auto",
+          "The follow-up list shows who needs attention"
+        ],
+        [
+          "person",
+          "I reply and send a proposal"
+        ],
+        [
+          "end",
+          "The project and monthly fee are tracked"
+        ]
+      ]
+    },
+    {
+      "slug": "j1-ai-command-center",
+      "name": "J1 AI Command Center",
+      "status": "Live",
+      "cls": "live",
+      "desc": "A dashboard that answers which AI model to use for a job: it compares quality, price and speed from public benchmark and pricing feeds, and shows where a cheaper model would do.",
+      "proof": [
+        {
+          "n": "4",
+          "t": "kinds of public data feeds combined"
+        },
+        {
+          "n": "10",
+          "t": "automated check groups, all passing"
+        }
+      ],
+      "stack": "JavaScript PWA · Vercel functions · Artificial Analysis · OpenRouter · SWE-bench · built in Google Antigravity",
+      "link": "https://j1-ai-command-center.vercel.app/",
+      "features": [
+        "Best overall, best value and fastest model for each kind of task",
+        "Cost against quality chart and side-by-side model comparison",
+        "Monthly AI cost tracker that suggests cheaper switches",
+        "Free-first mode that keeps private data off free models",
+        "Falls back to a saved snapshot when a data source is down"
+      ],
+      "types": [
+        "agents"
+      ],
+      "flow": [
+        [
+          "start",
+          "Public benchmark and price feeds"
+        ],
+        [
+          "auto",
+          "A saved snapshot covers any feed that is down"
+        ],
+        [
+          "auto",
+          "Models are ranked by quality, price and speed"
+        ],
+        [
+          "person",
+          "You pick a model or compare two"
+        ],
+        [
+          "end",
+          "The cost tracker suggests cheaper switches"
+        ]
+      ]
+    },
+    {
+      "slug": "j1-apex",
+      "name": "J1 APEX Intelligence",
+      "status": "Live · paid product",
+      "cls": "paid",
+      "desc": "A stock research terminal: live market data, SEC filing scanners, an AI disruption radar and alerts to Telegram and Discord. Sold as a subscription at $25 a month or $250 a year.",
+      "proof": [
+        {
+          "n": "~85",
+          "t": "serverless API functions"
+        },
+        {
+          "n": "Weekday",
+          "t": "automated market briefings"
+        }
+      ],
+      "stack": "JavaScript PWA · Vercel serverless + cron · Upstash Redis · market data APIs",
+      "link": "https://apex-signal-hq.vercel.app/",
+      "features": [
+        "Live US market dashboard with indices, fear gauge, yields and sector rotation",
+        "SEC filing, insider, options and earnings scanners",
+        "Consensus view across many research tools and an AI disruption radar",
+        "Alerts to Telegram, Discord and phone, plus a weekday briefing job",
+        "Installable app with license checks for paying users"
+      ],
+      "types": [
+        "automation",
+        "markets"
+      ],
+      "flow": [
+        [
+          "start",
+          "Live market data and SEC filings"
+        ],
+        [
+          "auto",
+          "Scanners check filings, insiders, options and earnings"
+        ],
+        [
+          "auto",
+          "Many research tools become one consensus view"
+        ],
+        [
+          "auto",
+          "Alerts go to Telegram, Discord and phone"
+        ],
+        [
+          "person",
+          "The subscriber decides"
+        ]
+      ]
+    },
+    {
+      "slug": "apex-gold-forex",
+      "name": "APEX Gold & Forex",
+      "status": "Live",
+      "cls": "live",
+      "desc": "A trading desk for gold and forex: a consensus engine that combines 7 signal engines with hard vetoes, a 1,000-run Monte Carlo risk model and an MT5 trading bridge with safety locks.",
+      "proof": [
+        {
+          "n": "7",
+          "t": "signal engines in one consensus"
+        },
+        {
+          "n": "1,000-run",
+          "t": "Monte Carlo risk engine"
+        }
+      ],
+      "stack": "JavaScript PWA · Vercel cron · MetaTrader 5 bridge · Telegram/Discord alerts",
+      "link": "https://apex-gold-pwa.vercel.app/",
+      "features": [
+        "Consensus of 7 signal engines with hard vetoes",
+        "Auto-graded trade ledger and setup tracking",
+        "MetaTrader 5 bridge with a safety lock and a risk-based lot calculator",
+        "Multi-timeframe scanners, a currency strength meter and a correlation matrix",
+        "1,000-run Monte Carlo simulation and a walk-forward check for over-leverage"
+      ],
+      "types": [
+        "automation",
+        "markets"
+      ],
+      "flow": [
+        [
+          "start",
+          "Gold and forex prices"
+        ],
+        [
+          "auto",
+          "7 signal engines score the setup"
+        ],
+        [
+          "auto",
+          "Hard vetoes can block it"
+        ],
+        [
+          "auto",
+          "The lot size is set from risk"
+        ],
+        [
+          "end",
+          "The MT5 bridge stays behind a safety lock"
+        ]
+      ]
+    },
+    {
+      "slug": "apex-pse-radar",
+      "name": "APEX PSE Radar",
+      "status": "Live",
+      "cls": "live",
+      "desc": "A Philippine stock market radar: a signal engine built from 10 valuation and technical tools, sector rotation, dividend alerts and a BSP rate and FX simulator.",
+      "proof": [
+        {
+          "n": "72",
+          "t": "PSE stocks monitored"
+        },
+        {
+          "n": "10",
+          "t": "tools in the signal engine"
+        }
+      ],
+      "stack": "JavaScript PWA · Vercel",
+      "link": "https://apex-pse-pwa.vercel.app/",
+      "features": [
+        "Signal engine combining RSI, moving averages, MACD, volume and intrinsic value models",
+        "Heatmap of PSE stocks, the PSEi and REITs",
+        "Sector rotation, dividend map and red-flag warnings",
+        "Board-lot planner for Philippine trading",
+        "BSP rate and FX simulator"
+      ],
+      "types": [
+        "markets"
+      ],
+      "flow": [
+        [
+          "start",
+          "PSE stock prices"
+        ],
+        [
+          "auto",
+          "10 valuation and technical tools run"
+        ],
+        [
+          "auto",
+          "Sector rotation and red flags are checked"
+        ],
+        [
+          "end",
+          "Signals, heatmap and dividend map"
+        ],
+        [
+          "person",
+          "The investor plans board lots"
+        ]
+      ]
+    },
+    {
+      "slug": "tindahan-pos",
+      "name": "Tindahan POS",
+      "status": "Shipping",
+      "cls": "live",
+      "desc": "A Windows point-of-sale app for sari-sari stores with auto-updates, cloud sync, staff approvals and phone push alerts, built and released with AI coding agents.",
+      "proof": [
+        {
+          "key": "pos_releases",
+          "t": "releases in {pos_days} days"
+        },
+        {
+          "key": "pos_commits",
+          "t": "commits since Nov 6, 2026"
+        }
+      ],
+      "stack": "Electron · Firebase · Vercel push service · automated release pipeline",
+      "link": "https://tindahan-pos-ph.vercel.app/",
+      "features": [
+        "Windows installer with automatic updates",
+        "Cloud sync with database security rules",
+        "Staff approvals for price changes and an owner-controlled admin PIN",
+        "Phone push alerts that work with the browser closed",
+        "One-command release script that builds, publishes and updates the security rules"
+      ],
+      "types": [
+        "automation",
+        "business"
+      ],
+      "flow": [
+        [
+          "ai",
+          "AI coding agents write a change"
+        ],
+        [
+          "person",
+          "I review and test it"
+        ],
+        [
+          "auto",
+          "One command builds and publishes the release"
+        ],
+        [
+          "end",
+          "Store computers update by themselves"
+        ]
+      ]
+    },
+    {
+      "slug": "safety-builders-hub",
+      "name": "Safety Builders Hub + SBH Manage",
+      "status": "In business use",
+      "cls": "paid",
+      "desc": "The website and staff app for my safety training company: live seat counts and registrations online, and a staff app with OCR receipt scanning, trainee schedules, payments, payroll and finance.",
+      "proof": [
+        {
+          "n": "OCR",
+          "t": "receipt scanning for payments"
+        },
+        {
+          "n": "Live",
+          "t": "seat counts and registrations"
+        }
+      ],
+      "stack": "React 19 · TypeScript · Vite · Firebase",
+      "link": "https://www.safetybuildershubph.com/",
+      "features": [
+        "Public training site with live seat counts and registration stats",
+        "Staff app with OCR scanning of payment receipts",
+        "Trainee schedules and payment tracking",
+        "Payroll and finance records for the business"
+      ],
+      "types": [
+        "business"
+      ],
+      "flow": [
+        [
+          "start",
+          "A trainee sees live seat counts and registers online"
+        ],
+        [
+          "auto",
+          "The payment receipt is scanned"
+        ],
+        [
+          "person",
+          "Staff manage schedules and payments"
+        ],
+        [
+          "end",
+          "Payroll and finance sit in the same app"
+        ]
+      ]
+    },
+    {
+      "slug": "reel-studio",
+      "name": "Reel Studio",
+      "status": "Live",
+      "cls": "live",
+      "desc": "An AI video editor for short-form reels: in-browser Whisper captions, silence and filler-word cuts, AI best-clip scoring and an AI hook and caption writer, for my team's TikTok and Reels.",
+      "proof": [
+        {
+          "n": "In-browser",
+          "t": "speech-to-text, no upload"
+        },
+        {
+          "n": "2",
+          "t": "AI models: Gemini and Claude"
+        }
+      ],
+      "stack": "JavaScript · transformers.js (Whisper) · Gemini API · Claude API · Vercel functions",
+      "link": "https://reel-studio-omega-lovat.vercel.app/",
+      "features": [
+        "Automatic captions with Whisper running in the browser",
+        "Silence removal, filler-word cuts and music ducking",
+        "AI scoring of the best clips",
+        "AI hook and caption writer",
+        "Brand kits, listing-to-reel and batch export"
+      ],
+      "types": [
+        "agents"
+      ],
+      "flow": [
+        [
+          "start",
+          "Open a video in the browser"
+        ],
+        [
+          "ai",
+          "Whisper writes the captions"
+        ],
+        [
+          "auto",
+          "Silence and filler words are cut"
+        ],
+        [
+          "ai",
+          "Best clips are scored; a hook and caption are written"
+        ],
+        [
+          "end",
+          "Reels are exported in batches"
+        ]
+      ]
+    },
+    {
+      "slug": "resa-board-prep",
+      "name": "RESA Board Prep",
+      "status": "Live · paid product",
+      "cls": "paid",
+      "desc": "A review app for the Philippine real estate broker and appraiser board exams, with daily quizzes, mock exams, spaced repetition and an AI tutor that explains each answer.",
+      "proof": [
+        {
+          "n": "533",
+          "t": "practice questions"
+        },
+        {
+          "n": "150-item",
+          "t": "mock exam"
+        }
+      ],
+      "stack": "JavaScript PWA · Vercel functions · OpenRouter and Gemini API · built in Google Antigravity",
+      "link": "https://resa-board-prep-2027.vercel.app/",
+      "features": [
+        "AI tutor that tries free models first and switches to a backup when one is busy",
+        "Spaced repetition that brings back the questions a reviewer gets wrong",
+        "Tax, loan and appraisal practice with a board-style calculator",
+        "Cheat sheets, progress tracking and import of your own review materials",
+        "Independent review tool, not affiliated with the PRC"
+      ],
+      "types": [
+        "agents"
+      ],
+      "flow": [
+        [
+          "start",
+          "The reviewer takes a daily quiz"
+        ],
+        [
+          "ai",
+          "The AI tutor explains the answer"
+        ],
+        [
+          "auto",
+          "Missed questions come back later"
+        ],
+        [
+          "person",
+          "The reviewer takes a mock exam"
+        ],
+        [
+          "end",
+          "Progress is tracked"
+        ]
+      ]
+    },
+    {
+      "slug": "reelcraft-academy",
+      "name": "ReelCraft Academy PH",
+      "status": "Live · paid product",
+      "cls": "paid",
+      "desc": "An online school that teaches Filipinos to make AI videos on their phones, with its own checkout, student portal, AI studio and admin automations.",
+      "proof": [
+        {
+          "n": "10",
+          "t": "course modules"
+        },
+        {
+          "n": "OCR",
+          "t": "pre-check on payment receipts"
+        }
+      ],
+      "stack": "JavaScript PWA · Supabase (Postgres, Edge Functions) · Vercel · Tesseract.js",
+      "link": "https://reelcraftph.com/",
+      "features": [
+        "Checkout where receipts are read in the browser and flagged; a person still approves each one",
+        "Student portal with lessons, progress and certificates",
+        "AI studio for making images and video clips inside the portal",
+        "Admin page that shows every scheduled automation, its last run and an on/off switch",
+        "Affiliate links, coupons and purchase tracking for ads"
+      ],
+      "types": [
+        "agents",
+        "automation"
+      ],
+      "flow": [
+        [
+          "start",
+          "A student pays and sends a receipt"
+        ],
+        [
+          "auto",
+          "The receipt is read and flagged"
+        ],
+        [
+          "person",
+          "An admin approves it"
+        ],
+        [
+          "step",
+          "Lessons and the AI studio in the student portal"
+        ],
+        [
+          "end",
+          "The student earns a certificate"
+        ]
+      ]
+    },
+    {
+      "slug": "iloilo-real-estate-ai",
+      "name": "Luzvimin Homes (Iloilo Real Estate AI)",
+      "status": "Live",
+      "cls": "live",
+      "desc": "AI property matching for Iloilo buyers: ranks listings against a buyer's budget and needs, scores leads hot, warm or cold, and drafts follow-up messages.",
+      "proof": [
+        {
+          "key": "iloilo_commits",
+          "t": "commits"
+        },
+        {
+          "n": "26",
+          "t": "automated tests"
+        }
+      ],
+      "stack": "React · tRPC · Drizzle ORM · Claude API · Leaflet maps · Vercel",
+      "link": "https://luzviminhomes.vercel.app/",
+      "features": [
+        "AI property matching: best, possible or not recommended for each buyer",
+        "Budget and loan calculator and investment return analysis",
+        "Lead scoring: hot, warm or cold",
+        "Map view, watchlist and CSV bulk import",
+        "Drafts of follow-up messages for agents"
+      ],
+      "types": [
+        "agents",
+        "business"
+      ],
+      "flow": [
+        [
+          "start",
+          "A buyer gives a budget and needs"
+        ],
+        [
+          "ai",
+          "Listings are ranked for that buyer"
+        ],
+        [
+          "auto",
+          "The lead is scored hot, warm or cold"
+        ],
+        [
+          "ai",
+          "A follow-up message is drafted"
+        ],
+        [
+          "person",
+          "An agent takes it from there"
+        ]
+      ]
+    },
+    {
+      "slug": "balay-erp",
+      "name": "Balay ERP",
+      "status": "Live demo",
+      "cls": "demo",
+      "desc": "A sales and collections system for real estate developers: unit inventory, reservations, payment checks, collections aging, SMS and email reminders and online payments.",
+      "proof": [
+        {
+          "n": "70+",
+          "t": "automated tests"
+        },
+        {
+          "n": "Row-level",
+          "t": "database security"
+        }
+      ],
+      "stack": "Next.js · React · Supabase (Postgres, Auth) · PayMongo · Vercel cron",
+      "link": "https://balay-erp.vercel.app/demo",
+      "features": [
+        "Unit inventory import from Excel or CSV, pricing schemes, holds and reservations",
+        "Payment verification and collections aging",
+        "SMS and email reminders",
+        "Online payments",
+        "Commissions and an audit log, with row-level database security"
+      ],
+      "types": [
+        "automation",
+        "business"
+      ],
+      "flow": [
+        [
+          "start",
+          "Units are imported from Excel or CSV"
+        ],
+        [
+          "step",
+          "Units are held and reserved"
+        ],
+        [
+          "step",
+          "Payments are verified"
+        ],
+        [
+          "auto",
+          "SMS and email reminders go out"
+        ],
+        [
+          "end",
+          "Collections aging and commissions"
+        ]
+      ]
+    },
+    {
+      "slug": "real-estate-command-center",
+      "name": "Real Estate Command Center",
+      "status": "Live",
+      "cls": "live",
+      "desc": "An installable app that lets real estate agents and team leads run clients, closings, compliance deadlines and mentoring from one screen, with a daily briefing.",
+      "proof": [
+        {
+          "n": "1",
+          "t": "hub instead of a separate CRM"
+        },
+        {
+          "n": "Offline",
+          "t": "works without signal"
+        }
+      ],
+      "stack": "Installable web app (PWA) · Vercel",
+      "link": "https://realestate-command-center.vercel.app/",
+      "features": [
+        "Daily briefing with the numbers that matter",
+        "Clients, leads and closings in one place",
+        "Compliance and license deadline tracking",
+        "Mentoring and quick-answer scripts for new agents",
+        "Works offline and exports to the calendar"
+      ],
+      "types": [
+        "business"
+      ],
+      "flow": [
+        [
+          "start",
+          "Clients, leads and closings in one place"
+        ],
+        [
+          "auto",
+          "License and compliance deadlines are tracked"
+        ],
+        [
+          "auto",
+          "A daily briefing shows what matters"
+        ],
+        [
+          "person",
+          "Agents act and team leads mentor"
+        ]
+      ]
+    },
+    {
+      "slug": "constructai-erp",
+      "name": "ConstructAI ERP",
+      "status": "Live",
+      "cls": "live",
+      "desc": "Project costs, progress billing, purchase orders and site payroll for Philippine contractors. Started as an 18-module prototype in Google Antigravity, then rebuilt on Supabase.",
+      "proof": [
+        {
+          "n": "18",
+          "t": "modules in the first prototype"
+        },
+        {
+          "n": "2",
+          "t": "builds: prototype, then production stack"
+        }
+      ],
+      "stack": "Next.js · Supabase (Postgres, Auth) · Vercel",
+      "link": "https://constructai-erp.vercel.app/",
+      "features": [
+        "Project costs and profit per project",
+        "Progress billing and invoices",
+        "Purchase orders and materials",
+        "Site payroll",
+        "First designed as an 18-module prototype with a client portal, cash-flow tracker, bill of quantities and QR attendance"
+      ],
+      "types": [
+        "business"
+      ],
+      "flow": [
+        [
+          "start",
+          "A project and its costs"
+        ],
+        [
+          "step",
+          "Purchase orders and materials"
+        ],
+        [
+          "step",
+          "Site payroll"
+        ],
+        [
+          "step",
+          "Progress billing and invoices"
+        ],
+        [
+          "end",
+          "Profit per project"
+        ]
+      ]
+    }
+  ]
+}
